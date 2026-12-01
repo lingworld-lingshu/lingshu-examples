@@ -15,10 +15,14 @@ const stream = await client.chat.completions.create({
   model: process.env.LINGSHU_MODEL ?? "flash-std",
   messages: [{ role: "user", content: "Explain server-sent events in two sentences." }],
   stream: true,
+  stream_options: { include_usage: true },
 });
 
 for await (const chunk of stream) {
-  // The last chunk carries token usage and has an empty `choices` list.
+  // With include_usage, the last chunk carries token usage and has an empty `choices` list.
   process.stdout.write(chunk.choices[0]?.delta?.content ?? "");
+  if (chunk.usage) {
+    process.stdout.write(`\n\n[usage] input=${chunk.usage.prompt_tokens} output=${chunk.usage.completion_tokens}`);
+  }
 }
 process.stdout.write("\n");

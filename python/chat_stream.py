@@ -17,10 +17,11 @@ stream = client.chat.completions.create(
     model=os.environ.get("LINGSHU_MODEL", "flash-std"),
     messages=[{"role": "user", "content": "Explain server-sent events in two sentences."}],
     stream=True,
+    stream_options={"include_usage": True},
 )
 
 for chunk in stream:
-    # The last chunk carries token usage and has an empty `choices` list.
+    # With include_usage, the last chunk carries token usage and has an empty `choices` list.
     if chunk.choices:
         print(chunk.choices[0].delta.content or "", end="", flush=True)
     elif chunk.usage:
