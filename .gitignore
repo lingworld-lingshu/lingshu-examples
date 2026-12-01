@@ -2,5 +2,5 @@
 .venv/
 __pycache__/
 node_modules/
-output.png
+output.*
 .DS_Store

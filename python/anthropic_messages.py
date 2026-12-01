@@ -21,4 +21,5 @@ message = client.messages.create(
     max_tokens=1024,
     messages=[{"role": "user", "content": "Say hello in three languages."}],
 )
-print(message.content[0].text)
+# The first content block can be a thinking block, so pick the first text block.
+print(next(block.text for block in message.content if block.type == "text"))

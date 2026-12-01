@@ -18,11 +18,14 @@ const stream = await client.chat.completions.create({
   stream_options: { include_usage: true },
 });
 
+let usage = null;
 for await (const chunk of stream) {
-  // With include_usage, the last chunk carries token usage and has an empty `choices` list.
+  // With include_usage, the stream ends with usage chunks that have an empty `choices` list.
   process.stdout.write(chunk.choices[0]?.delta?.content ?? "");
-  if (chunk.usage) {
-    process.stdout.write(`\n\n[usage] input=${chunk.usage.prompt_tokens} output=${chunk.usage.completion_tokens}`);
-  }
+  if (chunk.usage) usage = chunk.usage;
+}
+
+if (usage) {
+  process.stdout.write(`\n\n[usage] input=${usage.prompt_tokens} output=${usage.completion_tokens}`);
 }
 process.stdout.write("\n");
